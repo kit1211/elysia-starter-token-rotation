@@ -1,4 +1,4 @@
-import { Elysia } from 'elysia';
+import { Elysia, t } from 'elysia';
 import { tokenService } from '../services/token.service';
 // import { authMiddleware } from '../middleware';
 import { formatResponse, extractTokenFromHeader } from '../utils';
@@ -58,9 +58,14 @@ export const publicAuthRoutes = new Elysia({ prefix: '/auth' })
 
         } catch (error) {
             console.error('Login error:', error);
-            set.status = HTTP_STATUS.INTERNAL_SERVER_ERROR;
+            set.status = 400;
             return formatResponse(false, API_MESSAGES.ERROR.INTERNAL_SERVER_ERROR) as AuthResponse;
         }
+    },{
+        body: t.Object({
+            email: t.String(),
+            password: t.String()
+        })
     })
 
     // Refresh token endpoint
